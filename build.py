@@ -303,7 +303,7 @@ def main() -> None:
         sys.exit("Usage : python build.py https://ismparis.blearn.ac/")
     url = sys.argv[1]
 
-    out_dir = Path(__file__).parent / "dist"
+    out_dir = Path(__file__).parent / "docs"
     out_dir.mkdir(exist_ok=True)
 
     build_page(out_dir)
