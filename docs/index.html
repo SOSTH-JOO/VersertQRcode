@@ -3,142 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14313b">
-<title>Un verset pour toi</title>
+<meta name="theme-color" content="#ffffff">
+<title>Un verset pour toi – M.E.Si.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #14313b;
-    --bg-deep: #0e2229;
-    --paper: #f1e9d6;
-    --muted: #9db4b8;
-    --gold: #e3b95a;
-    --line: rgba(241, 233, 214, .18);
+    --white: #ffffff;
+    --brown: #371c17;
+    --green: #1f8738;
+    --leaf: #72b560;
+    --muted: #6f625d;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: radial-gradient(120% 90% at 50% 0%, var(--bg) 0%, var(--bg-deep) 100%);
-    color: var(--paper);
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: var(--white);
+    color: var(--brown);
     font-family: var(--sans);
     display: flex;
     flex-direction: column;
-    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    /* une colline très douce en bas de page, comme celle du logo */
+    background-image: radial-gradient(130% 38% at 50% 118%, rgba(114, 181, 96, .22), rgba(114, 181, 96, 0) 70%);
+    background-repeat: no-repeat;
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
   }
   main {
     flex: 1;
+    width: min(100%, 40rem);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 5vw, 3rem) 1.5rem 1rem;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    width: min(100%, 38rem);
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
+    text-align: center;
   }
-  .ref {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 1rem;
-    color: var(--gold);
-    margin: 0 0 1.5rem;
-    padding-left: 1rem;
-    border-left: 2px solid var(--gold);
+  .logo {
+    display: block;
+    width: min(62vw, 18rem);
+    height: auto;
+    margin: 0 auto clamp(1.5rem, 5vw, 2.75rem);
   }
   .verse {
+    margin: 0;
+    max-width: 30em;
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(1.6rem, 5.5vw + .5rem, 2.5rem);
-    line-height: 1.35;
-    margin: 0;
-    text-wrap: pretty;
+    font-size: clamp(1.45rem, 3.6vw + .75rem, 2.25rem);
+    line-height: 1.4;
+    color: var(--brown);
+    text-wrap: balance;
     font-optical-sizing: auto;
   }
-  .verse.in { animation: reveal .9s ease both; }
+  .ref {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--green);
+  }
+  .flame { width: .8rem; height: 1.1rem; flex: none; }
+  .reveal { animation: reveal 1.1s ease both; }
   @keyframes reveal {
-    from { opacity: 0; filter: blur(6px); }
-    to   { opacity: 1; filter: blur(0); }
+    from { opacity: 0; transform: translateY(.6rem); }
+    to   { opacity: 1; transform: none; }
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin-top: 2.5rem;
-  }
-  button {
-    font: 600 1rem/1 var(--sans);
-    border-radius: 999px;
-    padding: .95rem 1.4rem;
-    cursor: pointer;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--paper);
-    transition: background .2s, transform .1s;
-  }
-  button:hover { background: rgba(241, 233, 214, .08); }
-  button:active { transform: scale(.97); }
-  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  button.primary { background: var(--gold); color: #1b1a14; border-color: var(--gold); }
-  button.primary:hover { background: #ecc875; }
   footer {
+    padding: 1.25rem 1.5rem 1.75rem;
     text-align: center;
     color: var(--muted);
-    font-size: .85rem;
-    padding: 1rem 1.5rem 1.5rem;
-  }
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0));
-    transform: translate(-50%, 1rem);
-    background: var(--paper);
-    color: #1b1a14;
-    padding: .7rem 1.1rem;
-    border-radius: 999px;
-    font-weight: 600;
     font-size: .9rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .25s, transform .25s;
+    line-height: 1.5;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer .dots { display: inline-flex; gap: .45rem; margin-bottom: .7rem; }
+  footer .dots i {
+    width: .45rem; height: .45rem; border-radius: 50%;
+    background: var(--green);
+  }
+  footer p { margin: 0; }
+  footer .blessing { font-family: var(--serif); font-size: 1.05rem; color: var(--brown); }
+  @media (min-width: 48rem) {
+    .logo { width: 20rem; }
+  }
+  @media (max-height: 36rem) and (orientation: landscape) {
+    main { flex-direction: row; gap: 2rem; text-align: left; align-items: center; }
+    .logo { width: 30vh; margin: 0; }
+    .ref { margin-top: 1rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .verse.in { animation: none; }
-    button, .toast { transition: none; }
+    .reveal { animation: none; }
   }
 </style>
 </head>
 <body>
   <main>
-    <p class="ref" id="ref" aria-live="polite"></p>
-    <blockquote class="verse" id="verse" style="margin:0"></blockquote>
-    <div class="actions">
-      <button class="primary" id="next" type="button">Un autre verset</button>
-      <button id="copy" type="button">Copier</button>
-      <button id="share" type="button" hidden>Partager</button>
+    <img class="logo" src="MESI.png" alt="Mission Évangélique Sion – M.E.Si." width="900" height="1115">
+    <div class="text reveal" id="text" aria-live="polite">
+      <blockquote class="verse" id="verse" style="margin:0"></blockquote>
+      <p class="ref">
+        <svg class="flame" viewBox="0 0 24 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#e43a22"/>
+              <stop offset=".55" stop-color="#f39200"/>
+              <stop offset="1" stop-color="#f2e52e"/>
+            </linearGradient>
+          </defs>
+          <path d="M13 1c1 8 9 11 9 20a10 10 0 0 1-20 0c0-5 3-7 5-9 .5 3 2 4 3.5 4C11 12 11 7 13 1z" fill="url(#fl)"/>
+        </svg>
+        <span id="ref"></span>
+      </p>
     </div>
   </main>
-  <footer>Louis Segond 1910</footer>
-  <div class="toast" id="toast" role="status"></div>
+  <footer>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="blessing">Que la paix de Dieu soit avec toi.</p>
+    <p>Louis Segond 1910</p>
+  </footer>
 
 <script>
 (function () {
   "use strict";
 
   // Les versets sont injectés par le script Python
-  var VERSES = [{"ref": "Jean 3:16", "text": "Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle."}, {"ref": "Psaume 23:1", "text": "L’Éternel est mon berger: je ne manquerai de rien."}, {"ref": "Philippiens 4:13", "text": "Je puis tout par celui qui me fortifie."}, {"ref": "Josué 1:9", "text": "Ne t’ai-je pas donné cet ordre: Fortifie-toi et prends courage? Ne t’effraie point et ne t’épouvante point, car l’Éternel, ton Dieu, est avec toi dans tous les lieux où tu iras."}, {"ref": "Proverbes 3:5", "text": "Confie-toi en l’Éternel de tout ton cœur, et ne t’appuie pas sur ta sagesse."}, {"ref": "Ésaïe 41:10", "text": "Ne crains rien, car je suis avec toi; ne promène pas des regards inquiets, car je suis ton Dieu; je te fortifie, je viens à ton secours, je te soutiens de ma droite triomphante."}, {"ref": "Matthieu 11:28", "text": "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."}, {"ref": "Romains 8:28", "text": "Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein."}, {"ref": "Jérémie 29:11", "text": "Car je connais les projets que j’ai formés sur vous, dit l’Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l’espérance."}, {"ref": "Psaume 46:2", "text": "Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse."}, {"ref": "1 Corinthiens 13:13", "text": "Maintenant donc ces trois choses demeurent: la foi, l’espérance, la charité; mais la plus grande de ces choses, c’est la charité."}, {"ref": "Matthieu 6:33", "text": "Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus."}, {"ref": "Psaume 119:105", "text": "Ta parole est une lampe à mes pieds, et une lumière sur mon sentier."}, {"ref": "Romains 12:12", "text": "Soyez joyeux en espérance, patients dans l’affliction, persévérants dans la prière."}, {"ref": "Jean 14:27", "text": "Je vous laisse la paix, je vous donne ma paix; je ne vous la donne pas comme le monde la donne. Que votre cœur ne se trouble point, et ne s’alarme point."}, {"ref": "Psaume 121:1-2", "text": "Je lève mes yeux vers les montagnes… D’où me viendra le secours? Mon secours vient de l’Éternel, qui a fait les cieux et la terre."}, {"ref": "Matthieu 5:9", "text": "Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu!"}, {"ref": "Proverbes 16:3", "text": "Recommande à l’Éternel tes œuvres, et tes projets réussiront."}, {"ref": "1 Jean 4:8", "text": "Celui qui n’aime pas n’a pas connu Dieu, car Dieu est amour."}, {"ref": "Deutéronome 31:6", "text": "Fortifiez-vous et ayez du courage! Ne craignez point et ne soyez point effrayés devant eux; car l’Éternel, ton Dieu, marche avec toi, il ne te délaissera point, il ne t’abandonnera point."}, {"ref": "Psaume 37:4", "text": "Fais de l’Éternel tes délices, et il te donnera ce que ton cœur désire."}];
+  var VERSES = [{"ref": "Jean 3:16", "text": "Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle."}, {"ref": "Psaume 23:1", "text": "L’Éternel est mon berger: je ne manquerai de rien."}, {"ref": "Philippiens 4:13", "text": "Je puis tout par celui qui me fortifie."}, {"ref": "Josué 1:9", "text": "Ne t’ai-je pas donné cet ordre: Fortifie-toi et prends courage? Ne t’effraie point et ne t’épouvante point, car l’Éternel, ton Dieu, est avec toi dans tous les lieux où tu iras."}, {"ref": "Proverbes 3:5", "text": "Confie-toi en l’Éternel de tout ton cœur, et ne t’appuie pas sur ta sagesse."}, {"ref": "Ésaïe 41:10", "text": "Ne crains rien, car je suis avec toi; ne promène pas des regards inquiets, car je suis ton Dieu; je te fortifie, je viens à ton secours, je te soutiens de ma droite triomphante."}, {"ref": "Matthieu 11:28", "text": "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."}, {"ref": "Romains 8:28", "text": "Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein."}, {"ref": "Jérémie 29:11", "text": "Car je connais les projets que j’ai formés sur vous, dit l’Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l’espérance."}, {"ref": "Psaume 46:2", "text": "Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse."}, {"ref": "1 Corinthiens 13:13", "text": "Maintenant donc ces trois choses demeurent: la foi, l’espérance, la charité; mais la plus grande de ces choses, c’est la charité."}, {"ref": "Matthieu 6:33", "text": "Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus."}, {"ref": "Psaume 119:105", "text": "Ta parole est une lampe à mes pieds, et une lumière sur mon sentier."}, {"ref": "Romains 12:12", "text": "Soyez joyeux en espérance, patients dans l’affliction, persévérants dans la prière."}, {"ref": "Jean 14:27", "text": "Je vous laisse la paix, je vous donne ma paix; je ne vous la donne pas comme le monde la donne. Que votre cœur ne se trouble point, et ne s’alarme point."}, {"ref": "Psaume 121:1-2", "text": "Je lève mes yeux vers les montagnes… D’où me viendra le secours? Mon secours vient de l’Éternel, qui a fait les cieux et la terre."}, {"ref": "Matthieu 5:9", "text": "Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu!"}, {"ref": "Proverbes 16:3", "text": "Recommande à l’Éternel tes œuvres, et tes projets réussiront."}, {"ref": "1 Jean 4:8", "text": "Celui qui n’aime pas n’a pas connu Dieu, car Dieu est amour."}, {"ref": "Deutéronome 31:6", "text": "Fortifiez-vous et ayez du courage! Ne craignez point et ne soyez point effrayés devant eux; car l’Éternel, ton Dieu, marche avec toi, il ne te délaissera point, il ne t’abandonnera point."}, {"ref": "Psaume 37:4", "text": "Fais de l’Éternel tes délices, et il te donnera ce que ton cœur désire."}, {"ref": "Psaume 1:3", "text": "Il est comme un arbre planté près d’un courant d’eau, qui donne son fruit en sa saison, et dont le feuillage ne se flétrit point."}, {"ref": "Jean 15:5", "text": "Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit."}, {"ref": "Matthieu 5:14", "text": "Vous êtes la lumière du monde. Une ville située sur une montagne ne peut être cachée."}];
 
-  var elRef = document.getElementById("ref");
-  var elVerse = document.getElementById("verse");
-  var btnNext = document.getElementById("next");
-  var btnCopy = document.getElementById("copy");
-  var btnShare = document.getElementById("share");
-  var elToast = document.getElementById("toast");
-  var current = -1;
-
-  // Tirage aléatoire de qualité (crypto si dispo), sans répéter le dernier verset
   function randomIndex(max) {
     if (window.crypto && crypto.getRandomValues) {
       var a = new Uint32Array(1);
@@ -148,67 +147,14 @@
     return Math.floor(Math.random() * max);
   }
 
-  function pick() {
-    if (VERSES.length === 1) return 0;
-    var i;
-    do { i = randomIndex(VERSES.length); } while (i === current);
-    return i;
-  }
-
-  function show(i, updateHash) {
-    current = i;
-    elRef.textContent = VERSES[i].ref;
-    elVerse.textContent = VERSES[i].text;
-    elVerse.classList.remove("in");
-    void elVerse.offsetWidth;            // relance l'animation
-    elVerse.classList.add("in");
-    document.title = VERSES[i].ref + " – Un verset pour toi";
-    if (updateHash) {
-      try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
-    }
-  }
-
-  function toast(msg) {
-    elToast.textContent = msg;
-    elToast.classList.add("show");
-    clearTimeout(toast.t);
-    toast.t = setTimeout(function () { elToast.classList.remove("show"); }, 1800);
-  }
-
-  function fullText() {
-    return "« " + VERSES[current].text + " » — " + VERSES[current].ref;
-  }
-
-  btnNext.addEventListener("click", function () { show(pick(), true); });
-
-  btnCopy.addEventListener("click", function () {
-    var t = fullText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(
-        function () { toast("Verset copié"); },
-        function () { toast("Copie impossible"); }
-      );
-    } else {
-      toast("Copie non disponible");
-    }
-  });
-
-  if (navigator.share) {
-    btnShare.hidden = false;
-    btnShare.addEventListener("click", function () {
-      navigator.share({ title: VERSES[current].ref, text: fullText(), url: location.href })
-        .catch(function () {});
-    });
-  }
-
-  // Au chargement : si un lien précis (#12) est ouvert, on l'affiche.
-  // Sinon, verset aléatoire (c'est le cas à chaque scan du QR code).
+  // Un lien précis (ex. …/#12) ouvre le verset n°12.
+  // Sinon : verset aléatoire, ce qui est le cas à chaque scan du QR code.
   var n = parseInt(location.hash.replace("#", ""), 10);
-  if (n >= 1 && n <= VERSES.length) {
-    show(n - 1, false);
-  } else {
-    show(randomIndex(VERSES.length), false);
-  }
+  var i = (n >= 1 && n <= VERSES.length) ? n - 1 : randomIndex(VERSES.length);
+
+  document.getElementById("verse").textContent = VERSES[i].text;
+  document.getElementById("ref").textContent = VERSES[i].ref;
+  document.title = VERSES[i].ref + " – M.E.Si.";
 })();
 </script>
 </body>

@@ -300,7 +300,7 @@ def build_qr(url: str, out_dir: Path) -> None:
 
 def main() -> None:
     if len(sys.argv) < 2:
-        sys.exit("Usage : python build.py https://ismparis.blearn.ac/")
+        sys.exit("Usage : python build.py https://sosth-joo.github.io/VersertQRcode/")
     url = sys.argv[1]
 
     out_dir = Path(__file__).parent / "docs"
