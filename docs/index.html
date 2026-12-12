@@ -87,11 +87,9 @@
     position: relative;
     width: min(62vw, 18rem);
     margin: 0 auto clamp(1.5rem, 5vw, 2.75rem);
-    cursor: pointer;
     border-radius: 1rem;
     -webkit-tap-highlight-color: transparent;
   }
-  .stage:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
   .logo {
     display: block; width: 100%; height: auto;
     clip-path: circle(0% at var(--tx) var(--ty));
@@ -196,7 +194,7 @@
   <div class="birds" id="birds" aria-hidden="true"></div>
 
   <main>
-    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Afficher un autre verset">
+    <div class="stage" id="stage">
       <img class="logo" id="logo" src="MESI.png" alt="Mission Évangélique Sion – M.E.Si." width="900" height="1115" draggable="false">
       <div class="ember" aria-hidden="true"></div>
     </div>
@@ -215,7 +213,6 @@
       </svg>
       <span id="ref"></span>
     </p>
-    <p class="hint">Touche l’arbre pour un autre verset</p>
   </main>
 
   <footer>
@@ -251,12 +248,6 @@
       return a[0] % max;
     }
     return Math.floor(Math.random() * max);
-  }
-  function pickNew() {
-    if (VERSES.length === 1) return 0;
-    var i;
-    do { i = rnd(VERSES.length); } while (i === current);
-    return i;
   }
 
   /* ------------------------------------------------ Verset */
@@ -344,23 +335,6 @@
     };
   }
 
-  function burst() {
-    if (reduce || !ctx) return;
-    var r = elStage.getBoundingClientRect();
-    var ox = r.left + r.width * .5, oy = r.top + r.height * .28;
-    for (var i = 0; i < 28; i++) {
-      var a = Math.random() * 6.28, sp = 60 + Math.random() * 190;
-      parts.push({
-        kind: "burst", x: ox + (Math.random() - .5) * r.width * .5, y: oy + (Math.random() - .5) * r.height * .2,
-        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60,
-        amp: 20, freq: 1 + Math.random(), phase: Math.random() * 6.28,
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 6,
-        size: 9 + Math.random() * 9, color: COLORS[rnd(COLORS.length)],
-        alpha: .95, age: 0, life: 3.2 + Math.random() * 1.6
-      });
-    }
-  }
-
   function frame(ts) {
     if (!running) return;
     var dt = Math.min((ts - last) / 1000, .05);
@@ -370,22 +344,11 @@
     ctx.clearRect(0, 0, W, H);
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
-      if (p.kind === "amb") {
-        p.y += p.vy * dt;
-        p.x += Math.sin(clock * p.freq + p.phase) * p.amp * dt;
-        p.rot += p.vr * dt;
-        if (p.y > H + 24) { parts[i] = ambient(false); continue; }
-      } else {
-        p.vy += 130 * dt;
-        p.vx *= Math.pow(.45, dt);
-        p.x += (p.vx + Math.sin(clock * p.freq * 2 + p.phase) * p.amp) * dt;
-        p.y += p.vy * dt;
-        p.rot += p.vr * dt;
-        p.age += dt;
-        if (p.age > p.life || p.y > H + 30) { parts.splice(i, 1); continue; }
-      }
-      var a = p.alpha * (p.kind === "amb" ? ramp : 1);
-      if (p.kind === "burst" && p.life - p.age < 1) a *= (p.life - p.age);
+      p.y += p.vy * dt;
+      p.x += Math.sin(clock * p.freq + p.phase) * p.amp * dt;
+      p.rot += p.vr * dt;
+      if (p.y > H + 24) { parts[i] = ambient(false); continue; }
+      var a = p.alpha * ramp;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
@@ -436,25 +399,6 @@
       wrap.appendChild(b);
     }
   }
-
-  /* ------------------------------------------------ Interaction : toucher l'arbre */
-  var locked = false;
-  function change() {
-    if (locked) return;
-    locked = true;
-    setTimeout(function () { locked = false; }, 700);
-    burst();
-    if (elStage.animate && !reduce) {
-      elStage.animate([{ transform: "scale(1)" }, { transform: "scale(.96)" }, { transform: "scale(1)" }],
-        { duration: 380, easing: "ease-out" });
-    }
-    build(pickNew(), true);
-    reveal(250);
-  }
-  elStage.addEventListener("click", change);
-  elStage.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); change(); }
-  });
 
   /* ------------------------------------------------ Démarrage */
   // Un lien précis (ex. …/#12) ouvre le verset n°12.
